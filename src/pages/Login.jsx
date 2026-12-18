@@ -175,7 +175,7 @@ export default function Login() {
               </button>
             </form>
 
-            <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.025] p-3.5">
+            {import.meta.env.DEV && <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.025] p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Acceso de demostración</p>
@@ -185,13 +185,13 @@ export default function Login() {
                   Completar
                 </button>
               </div>
-            </div>
+            </div>}
           </div>
 
           <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-600">
-            TallerTech Manager · v1.0.0 · La información se almacena de forma local y persistente.
+            TallerTech Manager · v1.2.0 · La información se almacena de forma local y persistente.
             <br />
-            Cambiá la contraseña inicial antes de usar el sistema en producción.
+             {import.meta.env.VITE_DESKTOP ? 'Usá la contraseña que elegiste al configurar el taller.' : 'Cambiá la contraseña inicial antes de usar el sistema en producción.'}
           </p>
         </div>
       </div>

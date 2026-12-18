@@ -25,6 +25,10 @@ const app = express();
 
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
+if (process.env.TT_LOCAL_TOKEN) {
+  app.set('trust proxy', false);
+  app.use((req,res,next) => req.get('X-TallerTech-Local') === process.env.TT_LOCAL_TOKEN ? next() : res.sendStatus(403));
+}
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -130,7 +134,7 @@ export function validateProductionConfig(env = process.env) {
   }
 }
 
-export function start() {
+export function start({ host = '0.0.0.0' } = {}) {
   validateProductionConfig();
   ensureBaseData();
   const seed = seedDemoData();
@@ -145,7 +149,7 @@ export function start() {
     backupTimer.unref?.();
   }
 
-  server = app.listen(config.port, '0.0.0.0', () => {
+  server = app.listen(config.port, host, () => {
     console.log(`\nTallerTech Manager API escuchando en http://localhost:${config.port}`);
     console.log(`Entorno: ${config.env} Â· Base de datos: ${config.dbPath}`);
     if (config.env === 'development') console.log('Frontend de desarrollo: http://localhost:5173\n');
@@ -153,21 +157,22 @@ export function start() {
   return server;
 }
 
-function shutdown() {
+export function stop() {
   if (backupTimer) clearInterval(backupTimer);
-  if (server) {
-    server.close(() => {
-      try {
-        closeDb();
-      } finally {
-        process.exit(0);
-      }
-    });
-  } else {
-    process.exit(0);
+  backupTimer = null;
+  if (!server) {
+    closeDb();
+    return Promise.resolve();
   }
+  const activeServer = server;
+  server = null;
+  return new Promise((resolve) => activeServer.close(() => {
+    closeDb();
+    resolve();
+  }));
 }
 
+const shutdown = () => stop().finally(() => process.exit(0));
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 

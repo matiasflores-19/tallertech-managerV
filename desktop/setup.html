@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>TallerTech Manager</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+<style>
+body{background:radial-gradient(ellipse at top left,#102e51,#070d19 65%);color:#eef6ff;font:15px "Segoe UI";display:grid;place-items:center;min-height:100vh;margin:0}
+form{background:#0d1726;border:1px solid #203451;border-radius:22px;padding:32px;width:390px}
+strong{color:#69cfff}h1{margin:14px 0 4px}p{color:#adbed3;margin:0 0 18px}
+input,button{box-sizing:border-box;display:block;width:100%;padding:12px;border-radius:9px;background:#081120;color:white;border:1px solid #284260;font:inherit;margin:6px 0 14px}
+button{background:#1878ef;cursor:pointer;font-weight:bold;margin-bottom:0}small{color:#ffabb2}
+</style><form><strong>TallerTech Manager</strong><h1>Configurá tu taller</h1>
+<p>Los datos quedan en esta PC. Tu usuario será <b>admin</b>.</p>
+<label>Nombre del taller<input autofocus required minlength="2" maxlength="120" id="workshop"></label>
+<label>Contraseña de administrador<input id="password" required type="password" autocomplete="new-password" placeholder="Mínimo 12 caracteres con letras y números"></label>
+<label>Repetí la contraseña<input required type="password" id="repeat" autocomplete="new-password"></label>
+<small role="alert"></small><button>Crear taller y pasar al ingreso →</button></form><script src="setup.js"></script></html>

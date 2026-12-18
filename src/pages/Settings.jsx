@@ -379,7 +379,7 @@ function BackupTab({ settingsData, onSaved }) {
           </button>
           <button type="button" onClick={createBackup} disabled={busy === 'create'} className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 text-left transition hover:border-tech-500/30 hover:bg-tech-500/[0.04]">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400"><Database size={18} /></div>
-            <div><p className="text-sm font-semibold text-slate-200">Instantánea de base de datos</p><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Copia binaria SQLite (sin imágenes). Se conservan los últimos 12 respaldos automáticos.</p></div>
+            <div><p className="text-sm font-semibold text-slate-200">Instantánea de base de datos</p><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Copia binaria SQLite con las fotos guardadas en la base. Se conservan los últimos 12 respaldos automáticos.</p></div>
           </button>
         </div>
         <div className="border-t border-white/[0.06]">

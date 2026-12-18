@@ -456,7 +456,7 @@ export default function AppLayout() {
     <div className="min-h-screen lg:pl-[260px]">
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <Topbar onOpenMenu={() => setMenuOpen(true)} />
-      {!online && (
+      {!import.meta.env.VITE_DESKTOP && !online && (
         <div className="sticky top-16 z-20 flex items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[11px] font-medium text-amber-200 lg:top-[68px]">
           <WifiOff size={13} /> Sin conexión. Podés seguir cargando el borrador; se guardará cuando vuelva internet.
         </div>
@@ -465,7 +465,7 @@ export default function AppLayout() {
         <Outlet />
       </main>
       <MobileBottomNav />
-      <PwaInstall />
+      {!import.meta.env.VITE_DESKTOP && <PwaInstall />}
     </div>
   );
 }
