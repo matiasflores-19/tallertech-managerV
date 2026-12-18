@@ -18,10 +18,14 @@ if (url.protocol !== 'https:') {
   console.error('La API debe usar HTTPS para que las cookies seguras funcionen.');
   process.exit(1);
 }
+if (url.username || url.password || url.search || url.hash || url.pathname !== '/') {
+  console.error('Ingresá solo el origen HTTPS de la API, por ejemplo https://tallertech-api.onrender.com');
+  process.exit(1);
+}
 
 const file = new URL('../vercel.json', import.meta.url);
 const config = JSON.parse(fs.readFileSync(file, 'utf8'));
-const base = url.origin + url.pathname.replace(/\/+$/, '');
+const base = url.origin;
 const rewrite = config.rewrites?.find((item) => item.source === '/api/:path*');
 if (!rewrite) {
   console.error('No se encontró el rewrite /api/:path* en vercel.json.');

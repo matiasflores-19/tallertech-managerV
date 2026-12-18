@@ -120,7 +120,7 @@ function TransactionModal({ open, onClose, type, categories, methods, onSaved })
     }
   };
 
-  const categoryOptions = type === 'INGRESO' || form.type === 'INGRESO'
+  const categoryOptions = form.type === 'INGRESO'
     ? (categories?.income || INCOME_CATEGORIES)
     : (categories?.expense || EXPENSE_CATEGORIES);
 

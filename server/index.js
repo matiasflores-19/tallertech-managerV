@@ -56,7 +56,13 @@ app.use((req, res, next) => {
 });
 
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, app: 'TallerTech Manager', version: '1.2.0', time: new Date().toISOString() });
+  try {
+    db.prepare('SELECT 1').get();
+    res.json({ ok: true, app: 'TallerTech Manager', version: '1.2.0', time: new Date().toISOString() });
+  } catch (error) {
+    console.error('Health check: la base de datos no responde.', error.message);
+    res.status(503).json({ ok: false, error: 'La base de datos no está disponible.' });
+  }
 });
 
 app.use('/api/auth', authRoutes);
@@ -107,7 +113,25 @@ app.use((error, req, res, next) => {
 let server = null;
 let backupTimer = null;
 
+export function validateProductionConfig(env = process.env) {
+  if (env.NODE_ENV !== 'production') return;
+  const missing = ['ADMIN_PASSWORD', 'JWT_SECRET', 'ENCRYPTION_KEY'].filter((key) => !env[key]);
+  if (missing.length) {
+    throw new Error(`Configuración de producción incompleta. Definí estas variables: ${missing.join(', ')}.`);
+  }
+  if (env.ADMIN_PASSWORD.length < 12) {
+    throw new Error('ADMIN_PASSWORD debe tener al menos 12 caracteres en producción.');
+  }
+  if (env.JWT_SECRET.length < 32 || env.ENCRYPTION_KEY.length < 32) {
+    throw new Error('JWT_SECRET y ENCRYPTION_KEY deben tener al menos 32 caracteres en producción.');
+  }
+  if (env.SEED_DEMO !== 'false') {
+    throw new Error('SEED_DEMO debe ser false en producción.');
+  }
+}
+
 export function start() {
+  validateProductionConfig();
   ensureBaseData();
   const seed = seedDemoData();
   if (seed.seeded) {

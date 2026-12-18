@@ -296,6 +296,10 @@ router.post(
   '/transactions',
   asyncHandler((req, res) => {
     const data = parse(transactionSchema, req.body);
+    const allowedCategories = data.type === 'INGRESO' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+    if (!allowedCategories.includes(data.category)) {
+      throw new HttpError(422, `La categoría no corresponde a un ${data.type === 'INGRESO' ? 'ingreso' : 'egreso'}.`);
+    }
     if (data.order_id && !get('SELECT id FROM orders WHERE id = ?', [data.order_id])) {
       throw new HttpError(422, 'La orden indicada no existe.');
     }

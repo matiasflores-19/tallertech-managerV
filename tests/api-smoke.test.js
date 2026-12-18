@@ -11,7 +11,7 @@ process.env.SEED_DEMO = 'true';
 process.env.JWT_SECRET = 'test-jwt-secret-only-for-integration-tests';
 process.env.ENCRYPTION_KEY = 'test-encryption-key-only-for-integration-tests';
 
-const { default: app } = await import('../server/index.js');
+const { default: app, validateProductionConfig } = await import('../server/index.js');
 const { ensureBaseData, closeDb } = await import('../server/db.js');
 const { seedDemoData } = await import('../server/seed.js');
 
@@ -54,6 +54,46 @@ test('rechaza el acceso sin sesión', async () => {
   assert.equal(response.status, 401);
 });
 
+test('health verifica que SQLite responda', async () => {
+  const { response, data } = await request('/health');
+  assert.equal(response.status, 200);
+  assert.equal(data.ok, true);
+});
+
+test('producción rechaza secretos y semilla demo mal configurados', () => {
+  assert.throws(
+    () => validateProductionConfig({ NODE_ENV: 'production', SEED_DEMO: 'false' }),
+    /ADMIN_PASSWORD, JWT_SECRET, ENCRYPTION_KEY/,
+  );
+  assert.throws(
+    () => validateProductionConfig({
+      NODE_ENV: 'production',
+      ADMIN_PASSWORD: 'corta',
+      JWT_SECRET: 'j'.repeat(32),
+      ENCRYPTION_KEY: 'e'.repeat(32),
+      SEED_DEMO: 'false',
+    }),
+    /ADMIN_PASSWORD debe tener al menos 12 caracteres/,
+  );
+  assert.throws(
+    () => validateProductionConfig({
+      NODE_ENV: 'production',
+      ADMIN_PASSWORD: 'una-clave-muy-segura-2026',
+      JWT_SECRET: 'j'.repeat(32),
+      ENCRYPTION_KEY: 'e'.repeat(32),
+      SEED_DEMO: 'true',
+    }),
+    /SEED_DEMO debe ser false/,
+  );
+  assert.doesNotThrow(() => validateProductionConfig({
+    NODE_ENV: 'production',
+    ADMIN_PASSWORD: 'una-clave-muy-segura-2026',
+    JWT_SECRET: 'j'.repeat(32),
+    ENCRYPTION_KEY: 'e'.repeat(32),
+    SEED_DEMO: 'false',
+  }));
+});
+
 test('inicia sesión y devuelve el usuario', async () => {
   const { response, data } = await request('/auth/login', {
     method: 'POST',
@@ -90,7 +130,7 @@ test('crea cliente, orden, repuesto, pago y cambia estado', async () => {
     method: 'POST',
     body: clientPayload,
   });
-  assert.equal(clientResponse.status, 201);
+  assert.equal(clientResponse.status, 201, JSON.stringify(clientData));
   assert.ok(clientData.client.id);
 
   const equipmentTypeId = (await request('/meta')).data.equipmentTypes[0].id;
@@ -201,6 +241,18 @@ test('finanzas, inventario y respaldo JSON funcionan', async () => {
   assert.ok(Number(finance.summary.collected) > 0);
   assert.ok(Array.isArray(finance.series));
 
+  const { response: invalidCategoryResponse } = await request('/finance/transactions', {
+    method: 'POST',
+    body: {
+      type: 'EGRESO',
+      category: 'Otros ingresos',
+      description: 'Categoría incompatible de prueba',
+      amount: 10,
+      method: 'EFECTIVO',
+    },
+  });
+  assert.equal(invalidCategoryResponse.status, 422);
+
   const { data: receivables } = await request('/finance/receivables');
   assert.ok(receivables.total >= 0);
 
@@ -208,7 +260,7 @@ test('finanzas, inventario y respaldo JSON funcionan', async () => {
     method: 'POST',
     body: { product_id: 1, movement_type: 'ENTRADA', quantity: 2, reason: 'Prueba de integración' },
   });
-  assert.equal(movementResponse.status, 201);
+  assert.equal(movementResponse.status, 201, 'Movimiento rechazado.');
 
   const backupResponse = await request('/settings/backup?images=true', { raw: true });
   assert.equal(backupResponse.status, 200);

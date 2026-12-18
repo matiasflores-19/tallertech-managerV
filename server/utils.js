@@ -90,7 +90,8 @@ export const idSchema = z.coerce.number().int().positive();
 
 export const optionalString = (max = 500) =>
   z
-    .union([z.string(), z.null(), z.undefined()])
+    .string()
+    .nullish()
     .transform((value) => {
       if (value === null || value === undefined) return null;
       const trimmed = String(value).trim();
@@ -120,7 +121,8 @@ export const phoneSchema = z
   .refine((value) => normalizePhone(value).length >= 6, 'Ingresá un teléfono válido.');
 
 export const optionalDateSchema = z
-  .union([z.string(), z.null(), z.undefined()])
+  .string()
+  .nullish()
   .transform((value) => {
     if (!value) return null;
     const date = new Date(value);
@@ -130,7 +132,8 @@ export const optionalDateSchema = z
   .refine((value) => value !== 'INVALID_DATE', { message: 'La fecha ingresada no es válida.' });
 
 export const optionalDaySchema = z
-  .union([z.string(), z.null(), z.undefined()])
+  .string()
+  .nullish()
   .transform((value) => {
     if (!value) return null;
     const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
@@ -140,7 +143,8 @@ export const optionalDaySchema = z
   .refine((value) => value !== 'INVALID_DATE', { message: 'La fecha ingresada no es válida.' });
 
 export const emailSchema = z
-  .union([z.string(), z.null(), z.undefined()])
+  .string()
+  .nullish()
   .transform((value) => (value ? String(value).trim() : null))
   .refine((value) => value === null || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), {
     message: 'Ingresá un correo electrónico válido.',

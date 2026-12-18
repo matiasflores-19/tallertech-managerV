@@ -1,5 +1,9 @@
 # TallerTech Manager
 
+**Documentación para presentación:** [documentación técnica, arquitectura y recorrido del código](docs/DOCUMENTACION_TECNICA.md).
+
+**Instalación comercial por cliente:** [guía de despliegue independiente, responsabilidades y respaldos](docs/VENTA_INSTALACION_CLIENTE.md).
+
 Sistema web de gestión integral para talleres de reparación informática y electrónica. Está desarrollado en español, con autenticación, base de datos persistente, seguimiento de reparaciones, inventario, finanzas, clientes, reportes PDF/Excel, PWA y respaldos.
 
 **Repositorio:** https://github.com/matiasflores-19/tallertech-managerV

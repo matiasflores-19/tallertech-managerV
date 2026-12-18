@@ -69,7 +69,7 @@ Supabase Free incluye 1 GB de Storage y 500 MB de base. Al guardar las fotos en 
 NODE_ENV=production
 DATA_DIR=/tmp/tallertech
 COOKIE_SECURE=true
-SEED_DEMO=true
+SEED_DEMO=false
 ADMIN_USER=admin
 ADMIN_PASSWORD=UNA_CONTRASEÑA_SEGURA
 JWT_SECRET=UN_SECRETO_LARGO_ALEATORIO
@@ -89,7 +89,7 @@ https://tu-api.onrender.com/api/health
 
 ### Primer arranque
 - Litestream busca una réplica en Supabase.
-- Si el bucket está vacío, arranca la app y crea la base con datos demo.
+- Si el bucket está vacío, arranca la app y crea el usuario administrador y los datos de referencia, sin órdenes demo.
 - A partir de ahí replica automáticamente cada cambio.
 
 ### Probar que la persistencia funciona
