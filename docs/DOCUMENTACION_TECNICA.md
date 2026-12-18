@@ -407,7 +407,7 @@ Fuentes oficiales: [código 540 de Supabase](https://supabase.com/kb/troubleshoo
 5. Registrar un pago de prueba y mostrar su reflejo en finanzas.
 6. Consultar la orden y descargar un comprobante, si el servidor está activo.
 
-No uses datos personales reales en la exposición. Si el backend todavía devuelve 502, presenta capturas locales o explica que Vercel sirve la interfaz pero Render no inicia mientras Supabase devuelve 540; no intentes iniciar sesión repetidamente durante la falla.
+No uses datos personales reales ni muestres credenciales durante la exposición. Antes de presentar, verificá `/api/health`; en la revisión del 18/12/2026 respondió correctamente y también cargaron el manifiesto PWA y el service worker. Si una futura revisión falla, explicá el estado observado ese día en lugar de atribuirlo a una causa que no hayas confirmado.
 
 ### Preguntas que puede hacer el profesor
 
