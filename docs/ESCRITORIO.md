@@ -2,7 +2,8 @@
 
 ## Instalación y primer uso
 
-1. Ejecutá TallerTech-Manager-Setup.exe desde la cuenta de Windows que usará el taller.
+1. Ejecutá TallerTech-Instalar.exe desde la cuenta de Windows que usará el taller.
+   Si el instalador indica acceso denegado, extraé TallerTech-Windows.zip en una carpeta propia con permiso de escritura. Abrí TallerTechManager.exe dentro de la carpeta extraída. Conservá todos los archivos juntos. Esta opción no crea accesos directos ni registra un desinstalador. No uses el antiguo instalador NSIS.
 2. Abrí TallerTech Manager desde el escritorio o Inicio. En el primer inicio escribí el nombre del taller y elegí una contraseña de al menos 12 caracteres con letras y números.
 3. Ingresá con el usuario **admin** y la clave elegida. Guardala en un gestor de contraseñas.
 4. En Configuración completá los datos para los comprobantes. Creá usuarios individuales para el personal.
@@ -24,4 +25,4 @@ Antes de actualizar o reinstalar, hacé una copia externa y cerrá el programa. 
 
 ## Generar el instalador
 
-En Windows x64 con Node 24, npm y NSIS 3, definí MAKENSIS con la ruta completa a makensis.exe si no está en la caché de electron-builder indicada en scripts/desktop-build.mjs. Ejecutá npm ci y npm run desktop:make. El archivo que se entrega es out/TallerTech-Manager-Setup.exe. Para probar sin instalar usá npm run desktop:dev con un perfil de prueba.
+En Windows x64 con Node 24, npm, PowerShell y el compilador de .NET Framework 4, ejecutá npm ci y npm run desktop:make. El archivo que se entrega es out/TallerTech-Instalar.exe. Para probar sin instalar usá npm run desktop:dev con un perfil de prueba.

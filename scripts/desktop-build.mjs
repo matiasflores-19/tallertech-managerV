@@ -17,6 +17,5 @@ await build();
 if(process.argv[2]==='dev') run(require('electron'),[root]);
 else {
   run(process.execPath,['node_modules/@electron-forge/cli/dist/electron-forge.js','package','--platform','win32','--arch','x64']);
-  const nsis=process.env.MAKENSIS || path.join(process.env.LOCALAPPDATA,'electron-builder/Cache/nsis/nsis-3.0.4.1/makensis.exe');
-  run(nsis,['desktop/setup.nsi']);
+  run('powershell.exe',['-NoProfile','-File','desktop/package.ps1']);
 }
