@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Activar TallerTech Manager</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#112e53,#070d19 70%);color:#eef6ff;font:15px "Segoe UI";display:grid;place-items:center;min-height:100vh}
+form{background:#0d1726;border:1px solid #253c55;border-radius:22px;padding:34px;width:552px}
+header{font-weight:650;display:flex;align-items:center;gap:10px}b{background:#197cf3;border-radius:10px;padding:10px}em{font:12px "Segoe UI";color:#70d9ed;margin-left:auto}h1{margin:22px 0 8px;font-size:28px}
+p{color:#afc2dc;line-height:1.5;margin:0 0 18px}label{font-weight:600;font-size:13px}
+input,textarea,button{padding:12px;border-radius:9px;background:#081120;color:white;border:1px solid #284260;font:14px Consolas}
+div{display:flex;gap:8px;margin:8px 0 20px}input{flex:1;color:#8adfff}textarea{width:100%;resize:none;margin-top:8px}
+button{background:#1878ef;cursor:pointer;font:600 14px "Segoe UI"}div button{background:#193352}button:hover{filter:brightness(1.18)}small{display:block;min-height:28px;color:#ffabb2}button[type=submit]{width:100%}
+</style><form><header><b>TT</b> TallerTech Manager <em>Escritorio · Licencia permanente</em></header>
+<h1>Activá tu equipo</h1><p>Enviá el identificador al vendedor y pegá la licencia que recibas. Solo necesitás activar una vez en esta instalación de Windows.</p>
+<label for="id">Identificador del equipo</label><div><input readonly id="id"><button type="button">Copiar</button></div>
+<label for="code">Licencia</label><textarea required maxlength="150" id="code" rows="3" placeholder="Pegá acá tu licencia TTD1…"></textarea>
+<small role="alert"></small><button type="submit">Activar TallerTech</button></form><script src="activate.js"></script></html>

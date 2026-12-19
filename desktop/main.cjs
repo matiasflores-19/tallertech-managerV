@@ -40,9 +40,6 @@ async function launch() {
     SEED_DEMO:'false', ADMIN_USER:'admin', JWT_SECRET:keys.jwtSecret, ENCRYPTION_KEY:keys.encryptionKey,
     ADMIN_PASSWORD:crypto.randomBytes(32).toString('hex'), TT_LOCAL_TOKEN:token });
   delete process.env.LITESTREAM_REPLICA_URL;
-  const db = await import('../server/db.js');
-  const api = await import('../server/index.js');
-  const first = !db.get('SELECT id FROM users LIMIT 1');
   win = new BrowserWindow({ width:1360, height:860, minWidth:850, minHeight:600,
     backgroundColor:'#070d19', autoHideMenuBar:true, title:'TallerTech Manager',
     webPreferences:{ sandbox:true, contextIsolation:true, nodeIntegration:false, partition:'tallertech',
@@ -51,6 +48,10 @@ async function launch() {
   const wc = win.webContents;
   wc.setWindowOpenHandler(() => ({action:'deny'}));
   wc.on('will-navigate', event => event.preventDefault());
+  await require('./license.cjs').activate(win, ipcMain, dir);
+  const db = await import('../server/db.js');
+  const api = await import('../server/index.js');
+  const first = !db.get('SELECT id FROM users LIMIT 1');
   if (first) {
     const setup = new Promise(resolve => {
       ipcMain.handle('initialize', (event, name, password) => {

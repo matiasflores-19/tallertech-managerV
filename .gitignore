@@ -15,3 +15,7 @@ out/
 
 .vercel
 .env*
+private-seller/
+*.dpapi
+*.ttlic
+*.pfx

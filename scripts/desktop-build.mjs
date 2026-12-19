@@ -17,5 +17,5 @@ await build();
 if(process.argv[2]==='dev') run(require('electron'),[root]);
 else {
   run(process.execPath,['node_modules/@electron-forge/cli/dist/electron-forge.js','package','--platform','win32','--arch','x64']);
-  run('powershell.exe',['-NoProfile','-File','desktop/package.ps1']);
+  run('pwsh.exe',['-NoProfile','-File','desktop/package.ps1']);
 }

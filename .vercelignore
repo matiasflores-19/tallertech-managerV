@@ -12,3 +12,9 @@ docs/
 .env.*
 !.env.example
 README.md
+
+private-seller/
+license-manager/
+desktop/
+out/
+.build-tmp/
